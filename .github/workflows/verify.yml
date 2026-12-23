@@ -1,0 +1,31 @@
+name: Pure-Stdlib Verification & 32-Mutant Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-pure-stdlib:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Verify SHA256SUMS provenance parity
+        run: sha256sum -c SHA256SUMS
+      - name: Verify zero humanities/astrology files in repository
+        run: |
+          if grep -riE "tarot|kabbalah|jyotish|astrology|nawal|chakra|bazi|pyswisseph" logic/ run_all_verifications.py; then
+            echo "Forbidden humanities identifier detected in Division A code!"
+            exit 1
+          fi
+      - name: Execute isolated pure-stdlib verification & 32/32 mutation suite
+        run: python3 -B run_all_verifications.py
