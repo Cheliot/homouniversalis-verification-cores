@@ -303,4 +303,4 @@ def run_official_standard_kats() -> dict[str, Any]:
 if __name__ == "__main__":
     report = run_official_standard_kats()
     assert report["all_passed"], f"Official KAT failure: {report}"
-    sys.stdout.write(json.dumps(report, indent=2, sort_keys=True) + "\n")
+    sys.stdout.write(canonicalize_jcs(report).decode("utf-8") + "\n")
