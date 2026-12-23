@@ -8,7 +8,7 @@
 
 ---
 
-## 1-Command Offline Reproduction (`32 / 32` Planted Mutations Caught in `< 3s`)
+## 1-Command Offline Reproduction (`14 / 14` Official IETF & NIST KATs + `32 / 32` Mutations Caught in `< 3s`)
 
 No `pip install`, API keys, or network access required:
 
@@ -43,7 +43,8 @@ shasum -a 256 -c SHA256SUMS
 
 | Module | Engineering Function | Standards & Exact Scope of External Verification |
 | :--- | :--- | :--- |
-| `logic/crypto/jcs.py` | Strict **IETF RFC 8785 JSON Canonicalization Scheme (JCS)** (`UTF-16` code-unit sorting, lone-surrogate & duplicate-key rejection, `assert_signable` zero-float guard). | RFC 8785 §3.2.2–§3.2.3 test vectors. |
+| `logic/crypto/official_standard_kats.py` | **Differential Known-Answer Test (`KAT`) Benchmark Suite (`14 / 14` External International Vectors)** verifying pure-Python primitives directly against published IETF & NIST vectors. | **IETF RFC 8785 §3.2.3**, **RFC 8032 §7.1 Ed25519 (Tests 1–3)**, **RFC 6979 §A.2.5 ECDSA P-256 (`'sample'` & `'test'`)**, **RFC 6962 §2.1**, **NIST FIPS 180-4 (`SHA-256`/`384`)**, **FIPS 202 (`SHA3-256`/`SHAKE-256`)**, **FIPS 186-4 (`P-256`)**, & **FIPS 204 (`ML-DSA` Ring-NTT convolution)**. Live endpoint: `https://homouniversalis.ai/api/sfumato/kat-benchmarks`. |
+| `logic/crypto/jcs.py` | Strict **IETF RFC 8785 JSON Canonicalization Scheme (JCS)** (`UTF-16` code-unit sorting, lone-surrogate & duplicate-key rejection, `assert_signable` zero-float guard). | RFC 8785 §3.2.2–§3.2.3 test vectors (`KAT-01` & `KAT-02`). |
 | `logic/crypto/aegis_mcp_supply_chain_sentinel_core.py` | **MCP Tool-Set Merkle Pinning (`MTL/1`) & Same-Version Rug-Pull Gate** (`SHA-384` JCS digests + bidirectional Unicode Trojan scanner; `8/8` author-suite mutants killed). | Submitted & reproduced (`3/3` §4.2 fixtures) on **OpenSSF `ossf/ai-ml-security` Issue `#64`**: https://github.com/ossf/ai-ml-security/issues/64 *(working-group discussion contribution, not an institutional endorsement)*. |
 | `logic/crypto/universal_pqc_armor_core.py` (`+ pqc_primitives.py`, `pqc_classical_curves.py`) | **Three-Wing Hybrid Post-Quantum Reference Verifier** (`NIST P-256 ES256 / Ed25519` + `FIPS 204 ML-DSA Ring-NTT` + `FIPS 205 SLH-DSA FORS/WOTS+` + `RFC 6962 SHA-384`; `8/8` author-suite mutants killed). | **Reviewed by independent third party Holistis (`2026-12-22`, verdict: `verified-with-caveats`)**: https://raw.githubusercontent.com/holistis/verified-by/main/reports/homouniversalis-pqc-armor-core.md *(Scope: covers ONLY `universal_pqc_armor_core.py` and live `/api/sfumato/pqc-armor`; Holistis's report does not itself record a commit hash—`7794e95e` / `SHA-256: 1ed6a045...` is the author-recorded commit deployed on `2026-12-22`; caveats critique earlier poetic naming; posted on AAIF `PR #2`, not an official AAIF/Linux Foundation endorsement).* |
 | `logic/crypto/crystal_pact_escrow_notary_core.py` | **Exact-Rational Verified-Outcome Escrow Settlement Kernel** (`50% / 25% / 25%` double-entry conservation in `fractions.Fraction` + `RFC 6962` audit tree; `8/8` author-suite mutants killed). | Live specification at `https://homouniversalis.ai/api/sfumato/diamond-pact`. |
