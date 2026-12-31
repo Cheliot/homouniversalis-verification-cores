@@ -24,6 +24,7 @@ SUITES = (
     ("verified_outcome_escrow_exact_q", "logic/crypto/crystal_pact_escrow_notary_core.py"),
     ("three_wing_post_quantum_armor", "logic/crypto/universal_pqc_armor_core.py"),
     ("aaif_mid_execution_revocation_hold", "logic/human_delegation_passport/mid_execution_revocation_and_ordering_hold_vector.py"),
+    ("x402_v2_eip3009_usdc_verifier_sdk", "logic/crypto/x402_eip3009_v2_verifier_sdk.py"),
 )
 
 
